@@ -35,6 +35,11 @@ server:
 
 app:
   self-url: ${APP_SELF_URL:https://bb-erp-be.onrender.com}
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-2.5-flash}
+    apify-api-token: ${APIFY_API_TOKEN:}
+    apify-actor-id: ${APIFY_ACTOR_ID:dev_fusion~linkedin-profile-scraper}
   security:
     jwt:
       secret: ${JWT_SECRET:dummy_secret_for_local_development_only}

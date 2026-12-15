@@ -1,6 +1,7 @@
 package com.boltblazers.erp.leads.controller;
 
 import com.boltblazers.erp.leads.dto.*;
+import com.boltblazers.erp.leads.service.LeadAiEnrichmentService;
 import com.boltblazers.erp.leads.service.LeadService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -13,14 +14,21 @@ import org.springframework.web.bind.annotation.*;
 public class LeadController {
 
     private final LeadService leadService;
+    private final LeadAiEnrichmentService leadAiEnrichmentService;
 
-    public LeadController(LeadService leadService) {
+    public LeadController(LeadService leadService, LeadAiEnrichmentService leadAiEnrichmentService) {
         this.leadService = leadService;
+        this.leadAiEnrichmentService = leadAiEnrichmentService;
     }
 
     @PostMapping
     public ResponseEntity<LeadResponse> quickAdd(@Valid @RequestBody LeadQuickAddRequest request) {
         return ResponseEntity.ok(leadService.quickAdd(request));
+    }
+
+    @PostMapping("/ai-enrich")
+    public ResponseEntity<LeadAiEnrichResponse> aiEnrich(@RequestBody LeadAiEnrichRequest request) {
+        return ResponseEntity.ok(leadAiEnrichmentService.enrich(request));
     }
 
     @GetMapping
