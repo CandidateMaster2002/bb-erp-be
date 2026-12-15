@@ -191,7 +191,15 @@ public class LeadAiEnrichmentService {
 
             ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
             if (res.getStatusCode().is2xxSuccessful() && res.getBody() != null && !res.getBody().isBlank() && !res.getBody().equals("[]")) {
-                return res.getBody();
+                JsonNode items = objectMapper.readTree(res.getBody());
+                if (items.isArray() && !items.isEmpty()) {
+                    JsonNode first = items.get(0);
+                    if (first.has("error") || first.has("errorMessage")) {
+                        log.warn("Apify actor returned error item for {}, falling back to Gemini Search Grounding: {}", linkedinUrl, first.toString());
+                        return null;
+                    }
+                    return res.getBody();
+                }
             }
         } catch (Exception e) {
             log.warn("Apify fetch failed for {}, falling back to Gemini Search Grounding: {}", linkedinUrl, e.getMessage());
