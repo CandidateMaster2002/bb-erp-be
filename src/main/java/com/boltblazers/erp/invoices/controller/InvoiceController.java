@@ -2,6 +2,7 @@ package com.boltblazers.erp.invoices.controller;
 
 import com.boltblazers.erp.invoices.dto.InvoiceRequest;
 import com.boltblazers.erp.invoices.dto.InvoiceResponse;
+import com.boltblazers.erp.invoices.dto.InvoiceSavedCompaniesResponse;
 import com.boltblazers.erp.invoices.service.InvoiceService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +22,11 @@ public class InvoiceController {
     @GetMapping
     public ResponseEntity<List<InvoiceResponse>> getAllInvoices() {
         return ResponseEntity.ok(invoiceService.getAllInvoices());
+    }
+
+    @GetMapping("/companies")
+    public ResponseEntity<InvoiceSavedCompaniesResponse> getSavedCompanies() {
+        return ResponseEntity.ok(invoiceService.getSavedCompanies());
     }
 
     @GetMapping("/{id}")
