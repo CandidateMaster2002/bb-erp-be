@@ -7,6 +7,7 @@ import java.time.Instant;
 public class LeadSearchCriteria {
     private String q;
     private Long categoryId;
+    private java.util.List<Long> categoryIds;
     private Long excludeCategoryId;
     private Long tagId;
     private java.util.List<Long> tagIds;

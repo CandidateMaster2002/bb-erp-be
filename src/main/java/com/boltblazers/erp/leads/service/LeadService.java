@@ -155,6 +155,23 @@ public class LeadService {
                 predicates.add(cb.equal(root.join("categories", JoinType.LEFT).get("id"), criteria.getCategoryId()));
             }
 
+            if (criteria.getCategoryIds() != null && !criteria.getCategoryIds().isEmpty()) {
+                List<Category> selectedCats = categoryRepository.findAllById(criteria.getCategoryIds());
+                java.util.Map<Long, List<Long>> byGroup = new java.util.LinkedHashMap<>();
+                for (Category c : selectedCats) {
+                    Long groupKey = (c.getParent() != null) ? c.getParent().getId() : 0L;
+                    byGroup.computeIfAbsent(groupKey, k -> new ArrayList<>()).add(c.getId());
+                }
+                // Within each category group: OR; across different groups: AND
+                for (List<Long> groupCatIds : byGroup.values()) {
+                    jakarta.persistence.criteria.Subquery<Long> catSub = query.subquery(Long.class);
+                    jakarta.persistence.criteria.Root<Lead> catRoot = catSub.from(Lead.class);
+                    catSub.select(catRoot.get("id"));
+                    catSub.where(catRoot.join("categories").get("id").in(groupCatIds));
+                    predicates.add(root.get("id").in(catSub));
+                }
+            }
+
             query.distinct(true);
 
             if (criteria.getTagId() != null) {
