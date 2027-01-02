@@ -9,8 +9,10 @@ public class LeadSearchCriteria {
     private Long categoryId;
     private java.util.List<Long> categoryIds;
     private Long excludeCategoryId;
+    private java.util.List<Long> excludeCategoryIds;
     private Long tagId;
     private java.util.List<Long> tagIds;
+    private java.util.List<Long> excludeTagIds;
     private String priority;
     private String source;
     private String city;

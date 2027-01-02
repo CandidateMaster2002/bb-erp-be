@@ -195,6 +195,22 @@ public class LeadService {
                 excludeSub.where(cb.equal(subRoot.join("categories").get("id"), criteria.getExcludeCategoryId()));
                 predicates.add(cb.not(root.get("id").in(excludeSub)));
             }
+
+            if (criteria.getExcludeCategoryIds() != null && !criteria.getExcludeCategoryIds().isEmpty()) {
+                jakarta.persistence.criteria.Subquery<Long> excludeCatSub = query.subquery(Long.class);
+                jakarta.persistence.criteria.Root<Lead> excludeCatRoot = excludeCatSub.from(Lead.class);
+                excludeCatSub.select(excludeCatRoot.get("id"));
+                excludeCatSub.where(excludeCatRoot.join("categories").get("id").in(criteria.getExcludeCategoryIds()));
+                predicates.add(cb.not(root.get("id").in(excludeCatSub)));
+            }
+
+            if (criteria.getExcludeTagIds() != null && !criteria.getExcludeTagIds().isEmpty()) {
+                jakarta.persistence.criteria.Subquery<Long> excludeTagSub = query.subquery(Long.class);
+                jakarta.persistence.criteria.Root<Lead> excludeTagRoot = excludeTagSub.from(Lead.class);
+                excludeTagSub.select(excludeTagRoot.get("id"));
+                excludeTagSub.where(excludeTagRoot.join("tags").get("id").in(criteria.getExcludeTagIds()));
+                predicates.add(cb.not(root.get("id").in(excludeTagSub)));
+            }
             
             if (Boolean.TRUE.equals(criteria.getHasMobileNo())) {
                 jakarta.persistence.criteria.Subquery<Long> sub = query.subquery(Long.class);
